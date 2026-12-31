@@ -1,0 +1,4 @@
+verifyDepsBeforeRun: false
+allowBuilds:
+  esbuild: false
+  workerd: false

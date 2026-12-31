@@ -1,0 +1,305 @@
+[
+  {
+    "name": "ready assessment",
+    "method": "getAssessment",
+    "status": 200,
+    "body": {
+      "sessionId": "s_01h455vb4pex5vsknk084sn02q",
+      "startedAt": 1000,
+      "lastActivityAt": 1200,
+      "identity": {
+        "userId": "user_123",
+        "accountId": "workspace_456",
+        "verified": true,
+        "signedIn": true,
+        "mismatch": true
+      },
+      "assessment": {
+        "state": "ready",
+        "scores": {
+          "human": {
+            "latest": { "value": 0.9, "at": 1300 },
+            "peak": { "value": 0.93, "at": 1200 }
+          },
+          "automation": {
+            "latest": { "value": 0.05, "at": 1300 },
+            "peak": { "value": 0.15, "at": 1200 }
+          },
+          "agent": { "latest": { "value": 0.0, "at": 1300 }, "peak": { "value": 0.03, "at": 1200 } }
+        }
+      }
+    },
+    "expected": {
+      "status": "ready",
+      "assessment": { "state": "ready" },
+      "identity": {
+        "userId": "user_123",
+        "accountId": "workspace_456",
+        "verified": true,
+        "signedIn": true,
+        "mismatch": true
+      }
+    }
+  },
+  {
+    "name": "pending assessment",
+    "method": "getAssessment",
+    "status": 200,
+    "body": {
+      "sessionId": "s_01h455vb4pex5vsknk084sn02q",
+      "startedAt": 1000,
+      "lastActivityAt": 1200,
+      "identity": null,
+      "assessment": {
+        "state": "pending",
+        "scores": {
+          "human": { "latest": { "value": 0, "at": null }, "peak": { "value": 0, "at": null } },
+          "automation": {
+            "latest": { "value": 0, "at": null },
+            "peak": { "value": 0, "at": null }
+          },
+          "agent": { "latest": { "value": 0, "at": null }, "peak": { "value": 0, "at": null } }
+        }
+      }
+    },
+    "expected": { "status": "pending", "assessment": { "state": "pending" } }
+  },
+  {
+    "name": "denied assessment",
+    "method": "getAssessment",
+    "status": 200,
+    "body": {
+      "sessionId": "s_01h455vb4pex5vsknk084sn02q",
+      "startedAt": 1000,
+      "lastActivityAt": 1200,
+      "identity": null,
+      "assessment": {
+        "state": "denied",
+        "scores": {
+          "human": { "latest": { "value": 0, "at": null }, "peak": { "value": 0, "at": null } },
+          "automation": {
+            "latest": { "value": 0, "at": null },
+            "peak": { "value": 0, "at": null }
+          },
+          "agent": { "latest": { "value": 0, "at": null }, "peak": { "value": 0, "at": null } }
+        }
+      }
+    },
+    "expected": { "status": "denied", "assessment": { "state": "denied" } }
+  },
+  {
+    "name": "incomplete reading",
+    "method": "getAssessment",
+    "status": 200,
+    "body": {
+      "sessionId": "s_01h455vb4pex5vsknk084sn02q",
+      "assessment": { "state": "ready" },
+      "lastActivityAt": 1200
+    },
+    "expected": { "status": "unavailable", "error": "invalid_response" }
+  },
+  {
+    "name": "invalid token",
+    "method": "getAssessment",
+    "status": 401,
+    "body": { "error": "unauthorized", "code": "invalid_session_token" },
+    "expected": { "status": "invalid" }
+  },
+  {
+    "name": "rejected Site secret",
+    "method": "getAssessment",
+    "status": 401,
+    "body": { "error": "unauthorized" },
+    "expected": { "status": "unavailable", "error": "unauthorized" }
+  },
+  {
+    "name": "foreign Site token",
+    "method": "getAssessment",
+    "status": 403,
+    "body": { "error": "forbidden" },
+    "expected": { "status": "unavailable", "error": "forbidden" }
+  },
+  {
+    "name": "missing live Session",
+    "method": "getAssessment",
+    "status": 404,
+    "body": { "error": "session_not_found" },
+    "expected": { "status": "missing" }
+  },
+  {
+    "name": "renew token before retrying",
+    "method": "getAssessment",
+    "status": 409,
+    "body": { "error": "session_reinit_required" },
+    "expected": { "status": "missing", "retryWithNewToken": true }
+  },
+  {
+    "name": "stopped Session",
+    "method": "getAssessment",
+    "status": 410,
+    "body": { "error": "session_ended" },
+    "expected": { "status": "missing" }
+  },
+  {
+    "name": "rate limited",
+    "method": "getAssessment",
+    "status": 429,
+    "body": { "error": "rate_limited" },
+    "expected": { "status": "unavailable", "error": "rate_limited" }
+  },
+  {
+    "name": "redirect",
+    "method": "getAssessment",
+    "status": 307,
+    "body": { "error": "redirect" },
+    "expected": { "status": "unavailable", "error": "invalid_response" }
+  },
+  {
+    "name": "verified identity",
+    "method": "verifyIdentity",
+    "status": 200,
+    "body": { "sessionId": "s_01h455vb4pex5vsknk084sn02q", "status": "verified" },
+    "expected": { "status": "verified", "sessionId": "s_01h455vb4pex5vsknk084sn02q" }
+  },
+  {
+    "name": "mismatch identity",
+    "method": "verifyIdentity",
+    "status": 200,
+    "body": { "sessionId": "s_01h455vb4pex5vsknk084sn02q", "status": "mismatch" },
+    "expected": { "status": "mismatch", "sessionId": "s_01h455vb4pex5vsknk084sn02q" }
+  },
+  {
+    "name": "unconfirmed identity",
+    "method": "verifyIdentity",
+    "status": 200,
+    "body": { "status": "verified", "sessionId": "wrong" },
+    "expected": { "status": "unavailable", "error": "invalid_response" }
+  },
+  {
+    "name": "identity service unavailable",
+    "method": "verifyIdentity",
+    "status": 503,
+    "body": { "error": "service_unavailable" },
+    "expected": { "status": "unavailable", "error": "service_unavailable" }
+  },
+  {
+    "name": "live Session",
+    "method": "getSession",
+    "status": 200,
+    "body": {
+      "sessionId": "s_01h455vb4pex5vsknk084sn02q",
+      "startedAt": 1000,
+      "lastActivityAt": 1200,
+      "identity": null,
+      "assessment": {
+        "state": "ready",
+        "scores": {
+          "human": {
+            "latest": { "value": 0.9, "at": 1300 },
+            "peak": { "value": 0.93, "at": 1200 }
+          },
+          "automation": {
+            "latest": { "value": 0.05, "at": 1300 },
+            "peak": { "value": 0.15, "at": 1200 }
+          },
+          "agent": { "latest": { "value": 0.0, "at": 1300 }, "peak": { "value": 0.03, "at": 1200 } }
+        }
+      },
+      "endedAt": null
+    },
+    "expected": { "status": "found", "sessionId": "s_01h455vb4pex5vsknk084sn02q", "endedAt": null }
+  },
+  {
+    "name": "ended Session",
+    "method": "getSession",
+    "status": 200,
+    "body": {
+      "sessionId": "s_01h455vb4pex5vsknk084sn02q",
+      "startedAt": 1000,
+      "lastActivityAt": 1200,
+      "identity": null,
+      "assessment": {
+        "state": "ready",
+        "scores": {
+          "human": {
+            "latest": { "value": 0.9, "at": 1300 },
+            "peak": { "value": 0.93, "at": 1200 }
+          },
+          "automation": {
+            "latest": { "value": 0.05, "at": 1300 },
+            "peak": { "value": 0.15, "at": 1200 }
+          },
+          "agent": { "latest": { "value": 0.0, "at": 1300 }, "peak": { "value": 0.03, "at": 1200 } }
+        }
+      },
+      "endedAt": 1250
+    },
+    "expected": { "status": "found", "sessionId": "s_01h455vb4pex5vsknk084sn02q", "endedAt": 1250 }
+  },
+  {
+    "name": "wrong Session",
+    "method": "getSession",
+    "status": 200,
+    "body": {
+      "sessionId": "s_01h455vb4pex5vsknk084sn02r",
+      "startedAt": 1000,
+      "lastActivityAt": 1200,
+      "identity": null,
+      "assessment": {
+        "state": "ready",
+        "scores": {
+          "human": {
+            "latest": { "value": 0.9, "at": 1300 },
+            "peak": { "value": 0.93, "at": 1200 }
+          },
+          "automation": {
+            "latest": { "value": 0.05, "at": 1300 },
+            "peak": { "value": 0.15, "at": 1200 }
+          },
+          "agent": { "latest": { "value": 0.0, "at": 1300 }, "peak": { "value": 0.03, "at": 1200 } }
+        }
+      },
+      "endedAt": null
+    },
+    "expected": { "status": "unavailable", "error": "invalid_response" }
+  },
+  {
+    "name": "missing endedAt",
+    "method": "getSession",
+    "status": 200,
+    "body": {
+      "sessionId": "s_01h455vb4pex5vsknk084sn02q",
+      "startedAt": 1000,
+      "lastActivityAt": 1200,
+      "identity": {
+        "userId": "user_123",
+        "accountId": "workspace_456",
+        "verified": true,
+        "signedIn": true,
+        "mismatch": true
+      },
+      "assessment": {
+        "state": "ready",
+        "scores": {
+          "human": {
+            "latest": { "value": 0.9, "at": 1300 },
+            "peak": { "value": 0.93, "at": 1200 }
+          },
+          "automation": {
+            "latest": { "value": 0.05, "at": 1300 },
+            "peak": { "value": 0.15, "at": 1200 }
+          },
+          "agent": { "latest": { "value": 0.0, "at": 1300 }, "peak": { "value": 0.03, "at": 1200 } }
+        }
+      }
+    },
+    "expected": { "status": "unavailable", "error": "invalid_response" }
+  },
+  {
+    "name": "outside retention",
+    "method": "getSession",
+    "status": 404,
+    "body": { "error": "session_not_found" },
+    "expected": { "status": "not_found" }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "@switchfrog/server",
+  "version": "2.0.0",
+  "files": {
+    "LICENSE": "8a4cc1fb4aede1361b701f1de240eb359120a5cedf6129e59b2b47fbf88ed6e5",
+    "README.md": "5125b1f93c8c42c44a5facd86222abbc2fdcfc20c243f034647460729fddf528",
+    "dist/contracts.d.ts": "84319ddf1231e50cf38391e9a6c1839b2e27d2d3b98393ca2f8dfd4c8cf16917",
+    "dist/index.d.ts": "725ebeda4b54516d43800af8bdeb6601c753aa534734117eaa7ef5ea9acff485",
+    "dist/index.js": "a1e4be1940887d177545fc06bc205deba8671c507de9732d4ef8caeb7ea7a78f",
+    "dist/session-id.js": "5ab1db0aa19c4cdc0ddfb2fec8533e5c2e678120f51287f07f1f82bfda71cbf8",
+    "package.json": "f00e60fd8f1b2d994bd4d4267a4348f97d8b28f0bddc0f7f9a6fc225bd1100ff"
+  },
+  "integrity": "sha512-/Oehww7hr/t291swRHV7UH65R3mTnHr5wthTEqclYIQSTTqfBdT6d6TEwzO2UOzy7YCEef6eTVItf5gYswtUMA=="
+}

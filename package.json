@@ -1,0 +1,65 @@
+{
+  "name": "@switchfrog/server",
+  "version": "2.0.0",
+  "description": "Switchfrog Server SDK for reading browser-session AI agent assessments and confirming session identity",
+  "author": "Switchfrog",
+  "license": "Apache-2.0",
+  "homepage": "https://docs.switchfrog.com/server-sdk/overview",
+  "keywords": [
+    "switchfrog",
+    "ai-agents",
+    "agent-detection",
+    "bot-detection",
+    "session-verification",
+    "server-sdk",
+    "cloudflare-workers",
+    "nodejs",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/contracts.d.ts",
+    "dist/session-id.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/switchfrog/switchfrog-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/switchfrog/switchfrog-server/issues"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --no-fsModuleCache",
+    "prepack": "node scripts/pack.ts",
+    "pack:release": "node scripts/pack.ts",
+    "manifest:write": "node scripts/pack.ts --write"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
